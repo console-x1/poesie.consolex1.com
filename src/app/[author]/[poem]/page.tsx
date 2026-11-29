@@ -10,10 +10,10 @@ import {
 } from '@/lib/content';
 
 type PoemPageProps = {
-  params: {
+  params: Promise<{
     author: string;
     poem: string;
-  };
+  }>;
 };
 
 function createPoemDescription(text: string): string {
@@ -61,9 +61,12 @@ export function generateStaticParams() {
   );
 }
 
-export function generateMetadata({ params }: PoemPageProps): Metadata {
-  const author = getAuthors().find((entry) => entry.slug === params.author);
-  const poem = author ? findAuthorPoem(author, params.poem) : undefined;
+export async function generateMetadata({
+  params,
+}: PoemPageProps): Promise<Metadata> {
+  const { author: authorSlug, poem: poemSlug } = await params;
+  const author = getAuthors().find((entry) => entry.slug === authorSlug);
+  const poem = author ? findAuthorPoem(author, poemSlug) : undefined;
 
   if (!author || !poem) {
     return {};
@@ -96,9 +99,10 @@ export function generateMetadata({ params }: PoemPageProps): Metadata {
   };
 }
 
-export default function PoemPage({ params }: PoemPageProps) {
-  const author = getAuthors().find((entry) => entry.slug === params.author);
-  const poem = author ? findAuthorPoem(author, params.poem) : undefined;
+export default async function PoemPage({ params }: PoemPageProps) {
+  const { author: authorSlug, poem: poemSlug } = await params;
+  const author = getAuthors().find((entry) => entry.slug === authorSlug);
+  const poem = author ? findAuthorPoem(author, poemSlug) : undefined;
 
   if (!author || !poem) {
     notFound();

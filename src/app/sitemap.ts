@@ -1,6 +1,8 @@
 import type { MetadataRoute } from 'next';
 import { getAuthors, getAuthorPoems } from '@/lib/content';
 
+export const dynamic = 'force-static';
+
 const siteUrl = 'https://poesie.consolex1.com';
 
 export default function sitemap(): MetadataRoute.Sitemap {

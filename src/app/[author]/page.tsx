@@ -6,9 +6,9 @@ import { SiteFooter, SiteHeader } from '@/components/SiteChrome';
 import { formatDate, getAuthors, getAuthorPoems, getCollections } from '@/lib/content';
 
 type AuthorPageProps = {
-  params: {
+  params: Promise<{
     author: string;
-  };
+  }>;
 };
 
 function createAuthorDescription(
@@ -29,8 +29,11 @@ export function generateStaticParams() {
   return getAuthors().map((author) => ({ author: author.slug }));
 }
 
-export function generateMetadata({ params }: AuthorPageProps): Metadata {
-  const author = getAuthors().find((entry) => entry.slug === params.author);
+export async function generateMetadata({
+  params,
+}: AuthorPageProps): Promise<Metadata> {
+  const { author: authorSlug } = await params;
+  const author = getAuthors().find((entry) => entry.slug === authorSlug);
 
   if (!author) {
     return {};
@@ -89,8 +92,9 @@ export function generateMetadata({ params }: AuthorPageProps): Metadata {
   };
 }
 
-export default function AuthorPage({ params }: AuthorPageProps) {
-  const author = getAuthors().find((entry) => entry.slug === params.author);
+export default async function AuthorPage({ params }: AuthorPageProps) {
+  const { author: authorSlug } = await params;
+  const author = getAuthors().find((entry) => entry.slug === authorSlug);
 
   if (!author) {
     notFound();
