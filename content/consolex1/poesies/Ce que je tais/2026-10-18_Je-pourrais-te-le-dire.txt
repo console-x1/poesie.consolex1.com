@@ -31,4 +31,4 @@ sans te demander
 d'en faire quelque chose.
 
 2026
-consolex1
+consolex1, GPT
