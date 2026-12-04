@@ -98,7 +98,7 @@ export default function Home() {
                   <Image
                     className="author-avatar"
                     src={author.avatar}
-                    alt=""
+                    alt={`Avatar de ${author.name}`}
                     width={64}
                     height={64}
                   />

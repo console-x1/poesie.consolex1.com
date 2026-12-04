@@ -143,7 +143,7 @@ export default async function AuthorPage({ params }: AuthorPageProps) {
         <Image
           className="author-avatar author-avatar-large"
           src={author.avatar}
-          alt=""
+          alt={`Avatar de ${author.name}`}
           width={88}
           height={88}
           priority
